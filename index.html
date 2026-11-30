@@ -1993,11 +1993,14 @@ function zeichneAuswertung() {
     </div>
 
     <!-- Gesamtkosten KPI über alle Projekte -->
-    ${alleKostenGesamt > 0 ? `<div class="stat-reihe" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">
-      <div class="stat-karte"><div class="stat-zahl" style="color:var(--schrift1)">${alleKostenGesamt.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</div><div class="stat-label">Gesamtkosten</div></div>
-      <div class="stat-karte"><div class="stat-zahl farbe-orange">${alleKostenOffen.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</div><div class="stat-label">Kosten offen</div></div>
-      <div class="stat-karte"><div class="stat-zahl farbe-gruen">${alleKostenBehoben.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</div><div class="stat-label">Kosten behoben</div></div>
-    </div>` : ''}
+    ${(function(){
+      if (alleKostenGesamt <= 0) return '';
+      return '<div class="stat-reihe" style="grid-template-columns:repeat(3,1fr);margin-bottom:14px">'
+        + '<div class="stat-karte"><div class="stat-zahl" style="color:var(--schrift1)">' + alleKostenGesamt.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €</div><div class="stat-label">Gesamtkosten</div></div>'
+        + '<div class="stat-karte"><div class="stat-zahl farbe-orange">' + alleKostenOffen.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €</div><div class="stat-label">Kosten offen</div></div>'
+        + '<div class="stat-karte"><div class="stat-zahl farbe-gruen">' + alleKostenBehoben.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €</div><div class="stat-label">Kosten behoben</div></div>'
+        + '</div>';
+    })()}
 
     <!-- Nach Projekt -->
     <div class="karte">
@@ -2052,14 +2055,17 @@ function zeichneAuswertung() {
             + '<tbody>' + zeilen + '</tbody>'
             + '</table></div>';
         }
-        return `<div class="balken-zeile" style="flex-direction:column;align-items:stretch">
-          <div class="balken-label" style="width:100%">
-            <span style="font-weight:700">${esc(p)}</span>
-            <span style="color:var(--schrift2)">${ges} Mängel · <span style="color:var(--wn-orange)">${z.offen} offen</span> · <span style="color:var(--wn-gruen)">${z.behoben} behoben</span>${mengenZeile ? ` · <span style="color:var(--wn-blau)">${mengenZeile}</span>` : ''}${z.kostenGesamt > 0 ? ` · <span style="color:var(--schrift1);font-weight:700">${z.kostenGesamt.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</span>` : ''}</span>
-          </div>
-          <div class="balken-bg" style="width:100%"><div class="balken-fill" style="width:${ges?Math.round(z.offen/max*100):0}%;background:var(--wn-orange)"></div></div>
-          ${lvTabelle}
-        </div>`;
+        const mengenSpan = mengenZeile ? ' · <span style="color:var(--wn-blau)">' + mengenZeile + '</span>' : '';
+        const kostenSpan = z.kostenGesamt > 0 ? ' · <span style="color:var(--schrift1);font-weight:700">' + z.kostenGesamt.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €</span>' : '';
+        const balkenBreite = ges ? Math.round(z.offen/max*100) : 0;
+        return '<div class="balken-zeile" style="flex-direction:column;align-items:stretch">'
+          + '<div class="balken-label" style="width:100%">'
+          + '<span style="font-weight:700">' + esc(p) + '</span>'
+          + '<span style="color:var(--schrift2)">' + ges + ' Mängel · <span style="color:var(--wn-orange)">' + z.offen + ' offen</span> · <span style="color:var(--wn-gruen)">' + z.behoben + ' behoben</span>' + mengenSpan + kostenSpan + '</span>'
+          + '</div>'
+          + '<div class="balken-bg" style="width:100%"><div class="balken-fill" style="width:' + balkenBreite + '%;background:var(--wn-orange)"></div></div>'
+          + lvTabelle
+          + '</div>';
       }).join('')}
     </div>
 
