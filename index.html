@@ -2010,52 +2010,48 @@ function zeichneAuswertung() {
         const mengenZeile = Object.entries(z.mengen||{}).map(([einheit,menge]) =>
           `${menge % 1 === 0 ? menge : menge.toFixed(2)} ${esc(einheit)}`
         ).join(', ');
-        // LV-Tabelle aufbauen
+        // LV-Tabelle als String aufbauen (kein verschachteltes Template-Literal)
         const lvEintraege = Object.values(z.lvPos||{});
-        const lvTabelle = lvEintraege.length > 0 ? `
-          <div style="margin-top:10px;overflow-x:auto">
-            <table style="width:100%;border-collapse:collapse;font-size:12px">
-              <thead>
-                <tr style="background:var(--bg2);color:var(--schrift2);text-align:left">
-                  <th style="padding:5px 8px;border-bottom:1px solid var(--rahmen)">Maßnahme</th>
-                  <th style="padding:5px 8px;border-bottom:1px solid var(--rahmen)">LV-Nr.</th>
-                  <th style="padding:5px 8px;border-bottom:1px solid var(--rahmen)">Bezeichnung</th>
-                  <th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:right">Menge</th>
-                  <th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:right">EP</th>
-                  <th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:right">GP</th>
-                  <th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:center">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${lvEintraege.map(e => {
-                  const gpGes = e.menge * e.lv.preis;
-                  const gpOffen = e.mengeOffen * e.lv.preis;
-                  const gpBehoben = e.mengeBehoben * e.lv.preis;
-                  const statusBadge = e.mengeOffen > 0 && e.mengeBehoben > 0
-                    ? `<span style="color:var(--wn-orange);font-weight:700">Teil-offen</span>`
-                    : e.mengeOffen > 0
-                      ? `<span style="color:var(--wn-orange);font-weight:700">Offen</span>`
-                      : `<span style="color:var(--wn-gruen);font-weight:700">Behoben</span>`;
-                  return `<tr style="border-bottom:1px solid var(--rahmen)">
-                    <td style="padding:5px 8px;color:var(--schrift1)">${esc(e.aktion)}</td>
-                    <td style="padding:5px 8px;color:var(--schrift2);white-space:nowrap">${esc(e.lv.nr)}</td>
-                    <td style="padding:5px 8px;color:var(--schrift2)">${esc(e.lv.bez)}</td>
-                    <td style="padding:5px 8px;text-align:right;white-space:nowrap">${e.menge % 1 === 0 ? e.menge : e.menge.toFixed(2)} ${esc(e.lv.einheit)}</td>
-                    <td style="padding:5px 8px;text-align:right;white-space:nowrap">${e.lv.preis.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</td>
-                    <td style="padding:5px 8px;text-align:right;font-weight:700;white-space:nowrap">${gpGes.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</td>
-                    <td style="padding:5px 8px;text-align:center">${statusBadge}</td>
-                  </tr>`;
-                }).join('')}
-                <tr style="background:var(--bg2);font-weight:700">
-                  <td colspan="5" style="padding:5px 8px;text-align:right;color:var(--schrift2)">Summe Projekt</td>
-                  <td style="padding:5px 8px;text-align:right;color:var(--schrift1)">${z.kostenGesamt.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} €</td>
-                  <td style="padding:5px 8px;text-align:center;font-size:11px">
-                    <span style="color:var(--wn-orange)">${z.kostenOffen.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})} € offen</span>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>` : '';
+        let lvTabelle = '';
+        if (lvEintraege.length > 0) {
+          let zeilen = '';
+          lvEintraege.forEach(function(lve) {
+            const gpGes = lve.menge * lve.lv.preis;
+            const status = lve.mengeOffen > 0 && lve.mengeBehoben > 0
+              ? '<span style="color:var(--wn-orange);font-weight:700">Teil-offen</span>'
+              : lve.mengeOffen > 0
+                ? '<span style="color:var(--wn-orange);font-weight:700">Offen</span>'
+                : '<span style="color:var(--wn-gruen);font-weight:700">Behoben</span>';
+            const mengeStr = lve.menge % 1 === 0 ? lve.menge : lve.menge.toFixed(2);
+            zeilen += '<tr style="border-bottom:1px solid var(--rahmen)">'
+              + '<td style="padding:5px 8px;color:var(--schrift1)">' + esc(lve.aktion) + '</td>'
+              + '<td style="padding:5px 8px;color:var(--schrift2);white-space:nowrap">' + esc(lve.lv.nr) + '</td>'
+              + '<td style="padding:5px 8px;color:var(--schrift2)">' + esc(lve.lv.bez) + '</td>'
+              + '<td style="padding:5px 8px;text-align:right;white-space:nowrap">' + mengeStr + ' ' + esc(lve.lv.einheit) + '</td>'
+              + '<td style="padding:5px 8px;text-align:right;white-space:nowrap">' + lve.lv.preis.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €</td>'
+              + '<td style="padding:5px 8px;text-align:right;font-weight:700;white-space:nowrap">' + gpGes.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €</td>'
+              + '<td style="padding:5px 8px;text-align:center">' + status + '</td>'
+              + '</tr>';
+          });
+          zeilen += '<tr style="background:var(--bg2);font-weight:700">'
+            + '<td colspan="5" style="padding:5px 8px;text-align:right;color:var(--schrift2)">Summe Projekt</td>'
+            + '<td style="padding:5px 8px;text-align:right;color:var(--schrift1)">' + z.kostenGesamt.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' €</td>'
+            + '<td style="padding:5px 8px;text-align:center;font-size:11px"><span style="color:var(--wn-orange)">' + z.kostenOffen.toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2}) + ' € offen</span></td>'
+            + '</tr>';
+          lvTabelle = '<div style="margin-top:10px;overflow-x:auto">'
+            + '<table style="width:100%;border-collapse:collapse;font-size:12px">'
+            + '<thead><tr style="background:var(--bg2);color:var(--schrift2);text-align:left">'
+            + '<th style="padding:5px 8px;border-bottom:1px solid var(--rahmen)">Maßnahme</th>'
+            + '<th style="padding:5px 8px;border-bottom:1px solid var(--rahmen)">LV-Nr.</th>'
+            + '<th style="padding:5px 8px;border-bottom:1px solid var(--rahmen)">Bezeichnung</th>'
+            + '<th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:right">Menge</th>'
+            + '<th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:right">EP</th>'
+            + '<th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:right">GP</th>'
+            + '<th style="padding:5px 8px;border-bottom:1px solid var(--rahmen);text-align:center">Status</th>'
+            + '</tr></thead>'
+            + '<tbody>' + zeilen + '</tbody>'
+            + '</table></div>';
+        }
         return `<div class="balken-zeile" style="flex-direction:column;align-items:stretch">
           <div class="balken-label" style="width:100%">
             <span style="font-weight:700">${esc(p)}</span>
