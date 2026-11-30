@@ -9,6 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <style>
 /* Leaflet CSS inline */
 .leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg,.leaflet-pane>canvas,.leaflet-zoom-box,.leaflet-image-layer,.leaflet-layer{position:absolute;left:0;top:0}.leaflet-container{overflow:hidden}.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow{-webkit-user-select:none;-moz-user-select:none;user-select:none;-webkit-user-drag:none}.leaflet-tile::selection{background:transparent}.leaflet-safari .leaflet-tile{image-rendering:crisp-edges}.leaflet-layer{z-index:1}.leaflet-container .leaflet-overlay-pane{z-index:4}.leaflet-container .leaflet-shadow-pane{z-index:5}.leaflet-container .leaflet-marker-pane{z-index:6}.leaflet-container .leaflet-tooltip-pane{z-index:650}.leaflet-container .leaflet-popup-pane{z-index:700}.leaflet-map-pane canvas{z-index:1}.leaflet-map-pane svg{z-index:2}.leaflet-vml-shape{width:1px;height:1px}.lvml{behavior:url(#default#VML);display:inline-block;position:absolute}.leaflet-control{position:relative;z-index:800;pointer-events:visiblePainted;pointer-events:auto}.leaflet-bottom,.leaflet-top{position:absolute;z-index:1000;pointer-events:none}.leaflet-top{top:0}.leaflet-right{right:0}.leaflet-bottom{bottom:0}.leaflet-left{left:0}.leaflet-control{float:left;clear:both}.leaflet-right .leaflet-control{float:right}.leaflet-top .leaflet-control{margin-top:10px}.leaflet-bottom .leaflet-control{margin-bottom:10px}.leaflet-left .leaflet-control{margin-left:10px}.leaflet-right .leaflet-control{margin-right:10px}.leaflet-fade-anim .leaflet-popup{opacity:0;-webkit-transition:opacity .2s linear;-moz-transition:opacity .2s linear;transition:opacity .2s linear}.leaflet-fade-anim .leaflet-map-pane .leaflet-popup{opacity:1}.leaflet-zoom-animated{-webkit-transform-origin:left top;-ms-transform-origin:left top;transform-origin:left top}.leaflet-zoom-animated{will-change:transform}.leaflet-zoom-anim .leaflet-zoom-animated{-webkit-transition:-webkit-transform .25s cubic-bezier(0,0,.25,1);-moz-transition:-moz-transform .25s cubic-bezier(0,0,.25,1);transition:transform .25s cubic-bezier(0,0,.25,1)}.leaflet-zoom-anim .leaflet-tile,.leaflet-pan-anim .leaflet-tile{-webkit-transition:none;-moz-transition:none;transition:none}.leaflet-zoom-anim .leaflet-zoom-animated.leaflet-zoom-hide{visibility:hidden}.leaflet-interactive{cursor:pointer}.leaflet-grab{cursor:-webkit-grab;cursor:-moz-grab;cursor:grab}.leaflet-crosshair,.leaflet-crosshair .leaflet-interactive{cursor:crosshair}.leaflet-popup-pane,.leaflet-control{cursor:auto}.leaflet-dragging .leaflet-grab,.leaflet-dragging .leaflet-grab .leaflet-interactive,.leaflet-dragging .leaflet-marker-draggable{cursor:move;cursor:-webkit-grabbing;cursor:-moz-grabbing;cursor:grabbing}.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-image-layer,.leaflet-pane>svg path,.leaflet-tile-container{pointer-events:none}.leaflet-marker-icon.leaflet-interactive,.leaflet-image-layer.leaflet-interactive,.leaflet-pane>svg path.leaflet-interactive,svg.leaflet-image-layer.leaflet-interactive path{pointer-events:visiblePainted;pointer-events:auto}.leaflet-container{-webkit-tap-highlight-color:transparent;background:#ddd;outline-offset:1px}.leaflet-container a{color:#0078a8}.leaflet-container a.leaflet-active{outline:2px solid orange}.leaflet-zoom-box{border:2px dotted #38f;background:rgba(255,255,255,.5)}.leaflet-container{font-family:Helvetica Neue,Arial,Helvetica,sans-serif;font-size:.75rem;font-size:12px;line-height:1.5}.leaflet-bar{box-shadow:0 1px 5px rgba(0,0,0,.65);border-radius:4px}.leaflet-bar a{background-color:#fff;border-bottom:1px solid #ccc;width:26px;height:26px;line-height:26px;display:block;text-align:center;text-decoration:none;color:black}.leaflet-bar a,.leaflet-control-layers-toggle{background-position:50% 50%;background-repeat:no-repeat;display:block}.leaflet-bar a:hover,.leaflet-bar a:focus{background-color:#f4f4f4}.leaflet-bar a:first-child{border-top-left-radius:4px;border-top-right-radius:4px}.leaflet-bar a:last-child{border-bottom-left-radius:4px;border-bottom-right-radius:4px;border-bottom:none}.leaflet-bar a.leaflet-disabled{cursor:default;background-color:#f4f4f4;color:#bbb}.leaflet-touch .leaflet-bar a{width:30px;height:30px;line-height:30px}.leaflet-touch .leaflet-bar a:first-child{border-top-left-radius:2px;border-top-right-radius:2px}.leaflet-touch .leaflet-bar a:last-child{border-bottom-left-radius:2px;border-bottom-right-radius:2px}.leaflet-control-zoom-in,.leaflet-control-zoom-out{font:bold 18px 'Lucida Console',Monaco,monospace;text-indent:1px}.leaflet-touch .leaflet-control-zoom-in,.leaflet-touch .leaflet-control-zoom-out{font-size:22px}.leaflet-control-layers{box-shadow:0 1px 5px rgba(0,0,0,.4);background:#fff;border-radius:5px}.leaflet-control-layers-toggle{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABoAAAAaCAQAAAADQ4RFAAACf0lEQVR4AY1UM3gkARTd2a5s27Zt27Zt27Zt27Zt27YZU1Q9d1J1LsffVPEBVGtKy+Bpas0HqtXK5b2+9q29t/WV37yt37e9f7q+t7q+d7u+vry+urm+uLm0YDGABwRBweNU6pQK3EhH9lfKPEF+OirHEJ+Owl8kThC+KMQR5F1BWFEiFZBzx8IRT5k4RdmSs0ZRs0RcFnJY5EiRI2YpuaI0I+ePkf+VHCqnXFXHHblSxfllCw+XNGyocT6uoXJeEgC5niYhBEA2+KDVS6CBCjq04h+wTsq5oLYNOK7QJBatRBu9AQiAFBVr/BurJD0tgFYbMEJCF5H3mgOGBqysJ0FKgL9fwYMKPg5nAEAsNiGAFABjAA==);width:36px;height:36px}.leaflet-control-layers .leaflet-control-layers-list,.leaflet-control-layers-expanded .leaflet-control-layers-toggle{display:none}.leaflet-control-layers-expanded .leaflet-control-layers-list{display:block;position:relative}.leaflet-control-layers-expanded{padding:6px 10px 6px 6px;color:#333;background:#fff}.leaflet-control-layers-scrollbar{overflow-y:scroll;overflow-x:hidden;padding-right:5px}.leaflet-control-layers-selector{margin-top:2px;position:relative;top:1px}.leaflet-control-layers label{display:block;font-size:1.08333em}.leaflet-control-layers-separator{height:0;border-top:1px solid #ddd;margin:5px -10px 5px -6px}.leaflet-default-icon-path{background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABkAAAApCAYAAADAk4LOAAAFgUlEQVR4Aa1XA5BjWRTN2oW17d3YaGtsDt2kBxIMEhQMxQuIEQEByAvwByQH1xyFKAuwBGS3FCARBFQSkwOG1BBAM8hoGAmkgAFAGhBQIGAAAADiAbARbzHMW9I3k8wU)}.leaflet-container .leaflet-control-attribution{background:#fff;background:rgba(255,255,255,.7);margin:0}.leaflet-control-attribution,.leaflet-control-scale-line{padding:0 5px;color:#333;line-height:1.4}.leaflet-control-attribution a{text-decoration:none}.leaflet-control-attribution a:hover,.leaflet-control-attribution a:focus{text-decoration:underline}.leaflet-attribution-flag{display:inline!important;vertical-align:baseline!important;width:1em;height:.6669em}.leaflet-left .leaflet-control-scale{margin-left:5px}.leaflet-bottom .leaflet-control-scale{margin-bottom:5px}.leaflet-control-scale-line{border:2px solid #777;border-top:none;line-height:1.1;padding:2px 5px 1px;font-size:11px;white-space:nowrap;overflow:hidden;box-sizing:border-box;background:#fff;background:rgba(255,255,255,.5)}.leaflet-control-scale-line:not(:first-child){border-top:2px solid #777;border-bottom:none;margin-top:-2px}.leaflet-control-scale-line:not(:first-child):not(:last-child){border-bottom:2px solid #777}.leaflet-touch .leaflet-control-attribution,.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{box-shadow:none}.leaflet-touch .leaflet-control-layers,.leaflet-touch .leaflet-bar{border:2px solid rgba(0,0,0,.2);background-clip:padding-box}.leaflet-popup{position:absolute;text-align:center;margin-bottom:20px}.leaflet-popup-content-wrapper{padding:1px;text-align:left;border-radius:12px}.leaflet-popup-content{margin:13px 24px 13px 20px;line-height:1.3;min-height:1px}.leaflet-popup-content p{margin:17px 0 11px}.leaflet-popup-tip-container{width:40px;height:20px;position:absolute;left:50%;margin-left:-20px;overflow:hidden;pointer-events:none}.leaflet-popup-tip{width:17px;height:17px;padding:1px;margin:-10px auto 0;pointer-events:auto;-webkit-transform:rotate(45deg);-moz-transform:rotate(45deg);-ms-transform:rotate(45deg);transform:rotate(45deg)}.leaflet-popup-content-wrapper,.leaflet-popup-tip{background:white;color:#333;box-shadow:0 3px 14px rgba(0,0,0,.4)}.leaflet-container a.leaflet-popup-close-button{position:absolute;top:0;right:0;border:none;text-align:center;width:24px;height:24px;font:16px/24px Tahoma,Verdana,sans-serif;color:#757575;text-decoration:none;background:transparent}.leaflet-container a.leaflet-popup-close-button:hover,.leaflet-container a.leaflet-popup-close-button:focus{color:#585858}.leaflet-popup-scrolled{overflow:auto;border-bottom:1px solid #ddd;border-top:1px solid #ddd}.leaflet-oldie .leaflet-popup-content-wrapper{-ms-zoom:1}.leaflet-oldie .leaflet-popup-tip{width:24px;margin:0 auto}.leaflet-oldie .leaflet-control-zoom,.leaflet-oldie .leaflet-control-layers,.leaflet-oldie .leaflet-popup-content-wrapper,.leaflet-oldie .leaflet-popup-tip{border:1px solid #999}.leaflet-div-icon{background:#fff;border:1px solid #666}.leaflet-tooltip{position:absolute;padding:6px;background-color:#fff;border:1px solid #fff;border-radius:3px;color:#222;white-space:nowrap;-webkit-user-select:none;-moz-user-select:none;user-select:none;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4)}.leaflet-tooltip.leaflet-interactive{cursor:pointer;pointer-events:auto}.leaflet-tooltip-top:before,.leaflet-tooltip-bottom:before,.leaflet-tooltip-left:before,.leaflet-tooltip-right:before{position:absolute;pointer-events:none;border:6px solid transparent;background:transparent;content:""}.leaflet-tooltip-bottom:before{top:0;left:50%;margin-left:-6px;margin-top:-12px;border-bottom-color:#fff}.leaflet-tooltip-top:before{bottom:0;left:50%;margin-left:-6px;margin-bottom:-12px;border-top-color:#fff}.leaflet-tooltip-left:before{top:50%;right:0;margin-top:-6px;margin-right:-12px;border-left-color:#fff}.leaflet-tooltip-right:before{top:50%;left:0;margin-top:-6px;margin-left:-12px;border-right-color:#fff}
@@ -1471,8 +1472,7 @@ function zeichneMangelAnsicht() {
       <h3>Dokumente (${m.dokumente.length})</h3>
       ${m.dokumente.map((d,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-secondary);border-radius:var(--radius-s);margin-bottom:6px">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--akzent)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        <span style="flex:1;font-size:0.9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.name)}</span>
-        <a href="${d.daten}" target="_blank" rel="noopener" style="flex-shrink:0;padding:5px 10px;background:var(--akzent);color:#fff;border-radius:var(--radius-s);font-size:0.8em;text-decoration:none;white-space:nowrap">Öffnen</a>
+        <a href="${d.daten}" download="${esc(d.name)}" style="flex:1;font-size:0.9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--akzent);text-decoration:none">${esc(d.name)}</a>
         <a href="${d.daten}" download="${esc(d.name)}" style="flex-shrink:0;padding:5px 10px;background:var(--bg-card);border:1px solid var(--border);color:var(--schrift1);border-radius:var(--radius-s);font-size:0.8em;text-decoration:none;white-space:nowrap">Download</a>
       </div>`).join('')}
     </div>`:''}
@@ -1495,6 +1495,10 @@ function zeichneMangelAnsicht() {
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           PDF speichern
         </button>
+        ${m.dokumente&&m.dokumente.length?`<button class="btn btn-blau" onclick="mangelPDFMitAnhang()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+          PDF + Anhang
+        </button>`:''}
         <button class="btn btn-grau" onclick="mangelAlsBildTeilen()">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
           Als Bild teilen
@@ -2908,6 +2912,106 @@ async function druckStarten(bereich, dateiname) {
     }
   } catch(err) {
     meldung('PDF-Fehler: '+err.message);
+  }
+}
+
+// Bericht-PDF + angehängte PDFs zu einem Dokument zusammenfügen
+async function mangelPDFMitAnhang() {
+  const m = ansichtMangel;
+  if (!m.dokumente || !m.dokumente.length) return;
+  meldung('PDF + Anhang wird erstellt…');
+  try {
+    // Schritt 1: Bericht als jsPDF rendern (wie mangelPDF)
+    const bereich = document.getElementById('druckBereich');
+    bereich.innerHTML = `
+      <div class="druck-kopf">Mangel · ${esc(m.kategorie||'Eintrag')}</div>
+      <table class="druck-info">
+        <tr><td>Status</td><td>${m.behoben?'Behoben':(m.kritisch?'KRITISCH':'Offen')}</td></tr>
+        <tr><td>Art</td><td>${esc(m.mangelTyp||'–')}</td></tr>
+        <tr><td>Kategorie</td><td>${esc(m.kategorie||'–')}</td></tr>
+        <tr><td>Maßnahme</td><td>${esc(m.aktion||'–')}</td></tr>
+        <tr><td>Projekt</td><td>${esc(m.projekt||'–')}</td></tr>
+        <tr><td>Tiefbaufirma</td><td>${esc(m.firma||'–')}</td></tr>
+        <tr><td>Subunternehmer</td><td>${m.keinSubunternehmer?'Keiner':esc(m.subunternehmer||'–')}</td></tr>
+        <tr><td>Datum</td><td>${datumSchoen(m.datum)}</td></tr>
+        ${(m.strasse||m.ort)?`<tr><td>Standort</td><td>${esc([m.strasse,m.ort].filter(Boolean).join(', '))}</td></tr>`:''}
+        ${m.mangelUmfangEinheit?`<tr><td>Umfang</td><td>${esc(m.mangelUmfangMenge)} ${esc(m.mangelUmfangEinheit)}</td></tr>`:''}
+      </table>
+      ${m.kommentar?`<div class="druck-kommentar"><b>Beschreibung:</b> ${esc(m.kommentar)}</div>`:''}
+      ${kartenHtmlBlock(m, 544, 220, 16)}
+      ${m.fotos&&m.fotos.length?`<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+        ${m.fotos.map(f=>`<img class="druck-foto" src="${f}">`).join('')}
+      </div>`:''}`;
+
+    // Karten-Platzhalter rendern
+    const kartenSlots = [...bereich.querySelectorAll('[data-karten-lat]')];
+    await Promise.all(kartenSlots.map(async el => {
+      const lat = parseFloat(el.dataset.kartenLat)||0, lng = parseFloat(el.dataset.kartenLng)||0;
+      const poly = el.dataset.kartenPoly && el.dataset.kartenPoly.length>2 ? JSON.parse(el.dataset.kartenPoly) : null;
+      const b64 = await karteAlsBase64(lat, lng, poly, parseInt(el.dataset.kartenBreite)||544, parseInt(el.dataset.kartenHoehe)||220, el.dataset.kartenId||null);
+      if (b64) el.innerHTML = `<img src="${b64}" style="width:${el.dataset.kartenBreite||544}px;height:${el.dataset.kartenHoehe||220}px;object-fit:cover;border-radius:6px;border:1px solid #d0d3d4">`;
+    }));
+    await Promise.all([...bereich.querySelectorAll('img')].map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload=r; img.onerror=r; })));
+
+    // Bericht als jsPDF → ArrayBuffer
+    const { jsPDF } = window.jspdf;
+    const canvas = await html2canvas(bereich, { backgroundColor:'#ffffff', scale:2, useCORS:true });
+    const imgData = canvas.toDataURL('image/jpeg', 0.9);
+    const berichtPdf = new jsPDF({ unit:'mm', format:'a4' });
+    const hoehe = Math.round(canvas.height * 190 / canvas.width);
+    const seitenHoehe = 277;
+    if (hoehe <= seitenHoehe) {
+      berichtPdf.addImage(imgData, 'JPEG', 10, 10, 190, hoehe);
+    } else {
+      let verbleibend = hoehe, yOffset = 0;
+      while (verbleibend > 0) {
+        const teil = Math.min(seitenHoehe, verbleibend);
+        const anteil = teil / hoehe;
+        const teilCanvas = document.createElement('canvas');
+        teilCanvas.width = canvas.width;
+        teilCanvas.height = Math.round(canvas.height * anteil);
+        teilCanvas.getContext('2d').drawImage(canvas, 0, Math.round(yOffset/hoehe*canvas.height), canvas.width, teilCanvas.height, 0, 0, canvas.width, teilCanvas.height);
+        if (yOffset > 0) berichtPdf.addPage();
+        berichtPdf.addImage(teilCanvas.toDataURL('image/jpeg', 0.9), 'JPEG', 10, 10, 190, teil);
+        yOffset += teil; verbleibend -= teil;
+      }
+    }
+    const berichtBytes = berichtPdf.output('arraybuffer');
+
+    // Schritt 2: Mit pdf-lib alle PDFs zusammenfügen
+    const { PDFDocument } = PDFLib;
+    const gesamtDok = await PDFDocument.load(berichtBytes);
+
+    for (const dok of m.dokumente) {
+      try {
+        // base64 DataURL → Uint8Array
+        const base64 = dok.daten.split(',')[1];
+        const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+        const anhangDok = await PDFDocument.load(bytes);
+        const seiten = await gesamtDok.copyPages(anhangDok, anhangDok.getPageIndices());
+        seiten.forEach(s => gesamtDok.addPage(s));
+      } catch(e) {
+        console.warn('Anhang konnte nicht eingefügt werden:', dok.name, e);
+      }
+    }
+
+    // Schritt 3: Speichern
+    const finalBytes = await gesamtDok.save();
+    const blob = new Blob([finalBytes], { type:'application/pdf' });
+    const dateiname = exportDateiname(m, 'pdf').replace('.pdf', '_mit_Anhang.pdf');
+    try {
+      const downloads = await claude.use('downloads');
+      await downloads.save({ filename:dateiname, data:blob });
+    } catch(e) {
+      // Fallback: normaler Download-Link
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = dateiname; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+    meldung('PDF + Anhang gespeichert');
+  } catch(err) {
+    meldung('Fehler: ' + (err.message||err));
   }
 }
 
