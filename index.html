@@ -1460,8 +1460,6 @@ function zeichneMangelAnsicht() {
 
     ${m.kommentar?`<div class="karte"><h3>Beschreibung</h3><div style="font-size:15px;line-height:1.6;white-space:pre-wrap">${esc(m.kommentar)}</div></div>`:''}
 
-    ${(m.lat||m.hasPolygon)?`<div class="karte"><h3>Standort auf Karte</h3><div id="ansichtKarte" style="height:220px;border-radius:var(--radius-s)"></div></div>`:''}
-
     <div class="karte">
       <h3>Fotos (${m.fotos?m.fotos.length:0})</h3>
       ${m.fotos&&m.fotos.length?`<div class="foto-grid">
@@ -1471,12 +1469,15 @@ function zeichneMangelAnsicht() {
 
     ${m.dokumente&&m.dokumente.length?`<div class="karte">
       <h3>Dokumente (${m.dokumente.length})</h3>
-      ${m.dokumente.map((d,i)=>`<a href="${d.daten}" download="${esc(d.name)}" style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-secondary);border-radius:var(--radius-s);margin-bottom:6px;text-decoration:none;color:var(--schrift1)">
+      ${m.dokumente.map((d,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-secondary);border-radius:var(--radius-s);margin-bottom:6px">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--akzent)"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
         <span style="flex:1;font-size:0.9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(d.name)}</span>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:var(--schrift2)"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      </a>`).join('')}
+        <a href="${d.daten}" target="_blank" rel="noopener" style="flex-shrink:0;padding:5px 10px;background:var(--akzent);color:#fff;border-radius:var(--radius-s);font-size:0.8em;text-decoration:none;white-space:nowrap">Öffnen</a>
+        <a href="${d.daten}" download="${esc(d.name)}" style="flex-shrink:0;padding:5px 10px;background:var(--bg-card);border:1px solid var(--border);color:var(--schrift1);border-radius:var(--radius-s);font-size:0.8em;text-decoration:none;white-space:nowrap">Download</a>
+      </div>`).join('')}
     </div>`:''}
+
+    ${(m.lat||m.hasPolygon)?`<div class="karte"><h3>Standort auf Karte</h3><div id="ansichtKarte" style="height:220px;border-radius:var(--radius-s)"></div></div>`:''}
 
     <div class="karte">
       <h3>Aktionen</h3>
