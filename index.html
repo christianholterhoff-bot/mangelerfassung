@@ -462,11 +462,19 @@ function kostenBerechnen(e) {
   }
   const extra = (stammdaten.leistungspositionen && stammdaten.leistungspositionen[e.kategorie]) || [];
   const menge = parseFloat(String(e.mangelUmfangMenge || '').replace(',', '.')) || 0;
+  let extraN = 0;
   if (menge > 0) extra.forEach(function(lp) {
     const preis = parseFloat(lp.preis) || 0;
     if (!preis) return;
+    extraN++;
     erg.zeilen.push({ nr:lp.nr || '', bez:lp.bezeichnung || '', preis:preis, einheit:e.mangelUmfangEinheit || '', menge:menge, summe:menge * preis,
                       hinweis:'zusätzliche Position aus den Stammdaten', vorlaeufig:false, eventual:false });
+  });
+  // Ohne feste Regel ersetzen die Positionen aus den Stammdaten die der Maßnahme, damit nichts doppelt gerechnet wird
+  if (extraN && !katRegel(e.kategorie)) erg.zeilen = erg.zeilen.filter(function(z) { return z.hinweis === 'zusätzliche Position aus den Stammdaten'; });
+  // Hat die Kategorie jetzt eine Position aus den Stammdaten, ist die fehlende Zuordnung der Maßnahme kein Problem mehr
+  if (extraN) erg.probleme = erg.probleme.filter(function(p) {
+    return p.text !== 'Maßnahme ohne LV Zuordnung' && p.text !== 'Maßnahme hat keine LV Position' && p.text !== 'Keine Maßnahme erfasst';
   });
   return erg;
 }
